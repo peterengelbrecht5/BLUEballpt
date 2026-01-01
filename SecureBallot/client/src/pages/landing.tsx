@@ -2,8 +2,10 @@ import { useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Shield, Vote, Users, BarChart3, Lock, CheckCircle } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
 
 export default function Landing() {
+  const { user, isLoading } = useAuth();
   useEffect(() => {
     // Set page title
     document.title = "SecureVote - Secure Electronic Voting Platform";

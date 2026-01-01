@@ -1,7 +1,8 @@
 import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupAuth, registerAuthRoutes } from "./replit_integrations/auth";
+import { isAuthenticated } from "./replit_integrations/auth";
 import { insertElectionSchema, insertCandidateSchema, insertVoteSchema } from "@shared/schema";
 import { z } from "zod";
 import { randomUUID, createHash } from "crypto";
@@ -9,6 +10,7 @@ import { randomUUID, createHash } from "crypto";
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
+  registerAuthRoutes(app);
 
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
